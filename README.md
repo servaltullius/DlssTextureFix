@@ -35,7 +35,15 @@ It uses no code, address or structure of the game, needs no Address Library and 
 - It does not help with FSR or XeSS, with AMD or Intel cards, or with DLSS in DirectX 12.
 - It has been run on one PC only: RTX 4090, driver 621.40, DLSS 310.8.0.
 - It has been run with Skyrim 1.5.97, 1.6.1170 and 1.7.104. On each of them it found the outdated number and corrected it, and three loads of a save in a row went through without a driver error.
-- The freeze itself was measured on 1.6.1170. Each run loaded a save and, a few seconds later, asked for it again; the second load then waited at the game's message about missing plugins. 9 of 9 runs froze without the correction, 0 of 10 with it. Those runs used earlier builds with the same correction. The released build was run once in the same way and did not freeze.
+- The freeze itself was measured on 1.6.1170. Each run loaded a save and, a few seconds later, asked for it again; the second load then waited at the game's message about missing plugins. The freeze comes only if the game deletes the texture that got the old number, and it does not do so in every run.
+
+  | | Runs | Freezes | Runs that went on after the texture was deleted |
+  |---|---|---|---|
+  | Without the correction | 10 | 9 | 0 |
+  | Builds before the release, same correction | 12 | 0 | 6 |
+  | Released build | 10 | 0 | 1 |
+
+  In the one run without the correction that did not freeze, the texture was not deleted. The other 15 corrected runs say little about the correction: the texture was not deleted in 10 of them, and 5 were not recorded. Four more runs without the correction are not counted, because the recording tool changed what happened. It kept the texture alive in two of them. In the other two it ran the commands one at a time, and one of those froze.
 - Only one upscaler mod has been tried. The upscaling in Community Shaders has not been tested.
 - It has not been tried together with another plugin that hooks the same three NVAPI functions.
 - Other 1.6 versions, the GOG version and VR have not been run. Nothing in the plugin depends on the game version, so it should work there too.
