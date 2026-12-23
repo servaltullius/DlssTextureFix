@@ -1,0 +1,10 @@
+DLSS Freeze Fix (DlssTextureFix.dll)
+Copyright (C) 2026 serval
+Licensed under the GNU General Public License, version 3.
+Source code: https://github.com/servaltullius/DlssTextureFix
+
+This plugin contains MinHook 1.3.4 (https://github.com/TsudaKageyu/minhook), unmodified.
+The licence of MinHook and of the parts it is made of follows.
+
+------------------------------------------------------------------------------
+

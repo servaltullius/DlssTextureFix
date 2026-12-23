@@ -1,0 +1,11 @@
+/build/
+/dist/
+/package/
+/build.log
+/build-configure.log
+# Only of use on the author's PC
+/archive/
+/nexus/
+/install.ps1
+/modlist-before-*.txt
+/vtest/
