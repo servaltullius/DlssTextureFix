@@ -44,6 +44,14 @@ It uses no code, address or structure of the game, needs no Address Library and 
   | Released build | 10 | 0 | 1 |
 
   In the one run without the correction that did not freeze, the texture was not deleted. The other 15 corrected runs say little about the correction: the texture was not deleted in 10 of them, and 5 were not recorded. Four more runs without the correction are not counted, because the recording tool changed what happened. It kept the texture alive in two of them. In the other two it ran the commands one at a time, and one of those froze.
+- In only one run of the released build was the texture seen to be deleted, so I also made that happen on purpose. A separate test plugin, which is not part of this mod, gave the old number to a texture of its own and deleted that texture when the second load began. The rest of the test was the same.
+
+  | Forced test | Runs | Freezes | Runs that went on after the texture was deleted |
+  |---|---|---|---|
+  | Without the correction | 4 | 4 | 0 |
+  | Released build | 9 | 0 | 9 |
+
+  Without the correction the GPU stopped 0.4 to 4.2 seconds after the deletion, each time while reading the deleted texture. With the released build, DLSS kept passing the old number for another 50 to 79 seconds in 8 runs, and the game went on. In the ninth run another texture took the old number after 4.1 seconds, so that run says little. The forced test shows what the correction does in this situation. It does not show how often the game freezes by itself.
 - Only one upscaler mod has been tried. The upscaling in Community Shaders has not been tested.
 - It has not been tried together with another plugin that hooks the same three NVAPI functions.
 - Other 1.6 versions, the GOG version and VR have not been run. Nothing in the plugin depends on the game version, so it should work there too.
